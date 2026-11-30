@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net"><diagram name="Gold star schema"><mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" page="1" pageWidth="1600" pageHeight="1200"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="dim_customer" value="gold.dim_customer
+customer_key : int [PK]
+customer_unique_id : varchar(32)
+geography_key : int [FK]
+city : nvarchar(100)
+state : char(2)
+valid_from : datetime2
+valid_to : datetime2 nullable
+is_current : bit" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="320" height="220" as="geometry"/></mxCell><mxCell id="dim_date" value="gold.dim_date
+date_key : int [PK]
+full_date : date nullable
+year : smallint nullable
+quarter : tinyint nullable
+month : tinyint nullable
+month_name : nvarchar(12)
+day_of_week : tinyint nullable
+day_name : nvarchar(12)
+is_weekend : bit nullable" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="390" y="40" width="320" height="240" as="geometry"/></mxCell><mxCell id="dim_geography" value="gold.dim_geography
+geography_key : int [PK]
+zip_code_prefix : char(5)
+city : nvarchar(100) nullable
+state : char(2) nullable
+latitude : decimal(10,7) nullable
+longitude : decimal(10,7) nullable" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="740" y="40" width="320" height="200" as="geometry"/></mxCell><mxCell id="dim_order_status" value="gold.dim_order_status
+order_status_key : int [PK]
+order_status : varchar(32)
+is_completed : bit" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="1090" y="40" width="320" height="200" as="geometry"/></mxCell><mxCell id="dim_payment_type" value="gold.dim_payment_type
+payment_type_key : int [PK]
+payment_type : varchar(32)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="40" y="390" width="320" height="200" as="geometry"/></mxCell><mxCell id="dim_product" value="gold.dim_product
+product_key : int [PK]
+product_id : varchar(32)
+category_pt : nvarchar(100)
+category_en : nvarchar(100)
+weight_g : int nullable
+photos_qty : int nullable" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="390" y="390" width="320" height="200" as="geometry"/></mxCell><mxCell id="dim_seller" value="gold.dim_seller
+seller_key : int [PK]
+seller_id : varchar(32)
+geography_key : int [FK]
+city : nvarchar(100) nullable
+state : char(2) nullable" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="740" y="390" width="320" height="200" as="geometry"/></mxCell><mxCell id="fact_sales" value="gold.fact_sales
+GRAIN: one order item
+order_id : varchar(32)
+order_item_id : int
+price : decimal(10,2)
+freight_value : decimal(10,2)
+days_to_deliver : int nullable
+delivery_delay_days : int nullable
+is_late : bit nullable
+date_key : int [FK]
+customer_key : int [FK]
+product_key : int [FK]
+seller_key : int [FK]
+order_status_key : int [FK]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="500" y="800" width="320" height="300" as="geometry"/></mxCell><mxCell id="fact_payments" value="gold.fact_payments
+GRAIN: one payment line
+order_id : varchar(32)
+payment_sequential : int
+payment_installments : int
+payment_value : decimal(10,2)
+date_key : int [FK]
+customer_key : int [FK]
+payment_type_key : int [FK]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="850" y="800" width="320" height="200" as="geometry"/></mxCell><mxCell id="fact_reviews" value="gold.fact_reviews
+GRAIN: one review_id
+review_id : varchar(32)
+order_id : varchar(32)
+review_score : tinyint
+date_key : int [FK]
+customer_key : int [FK]" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFD700;fontSize=12;align=left;spacing=10;" vertex="1" parent="1"><mxGeometry x="1200" y="800" width="320" height="200" as="geometry"/></mxCell><mxCell id="edge0" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_geography" target="dim_customer"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_geography" target="dim_seller"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_date" target="fact_sales"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_customer" target="fact_sales"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_product" target="fact_sales"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_seller" target="fact_sales"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_order_status" target="fact_sales"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge7" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_date" target="fact_payments"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge8" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_customer" target="fact_payments"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge9" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_payment_type" target="fact_payments"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge10" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_date" target="fact_reviews"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge11" value="" style="startArrow=ERone;endArrow=ERmany;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="dim_customer" target="fact_reviews"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

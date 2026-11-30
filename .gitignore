@@ -1,0 +1,6 @@
+data/raw/
+**/bin/
+**/obj/
+.vs/
+*.dtproj.user
+*.suo
